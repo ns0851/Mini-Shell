@@ -12,14 +12,10 @@ int main() {
     while (1) {
         printf("Mini-Shell> ");
         fflush(stdout);
-
         if (!fgets(input, sizeof(input), stdin))
             break;
-
         input[strcspn(input, "\n")] = '\0';
-
         if (strlen(input) == 0) continue;
-
         if (strcmp(input, "exit") == 0) {
             break;
         }
@@ -32,7 +28,6 @@ int main() {
             token = strtok(NULL, " ");
         }
         args[i] = NULL;
-
         int pid = fork();
         if (pid == 0) {
             execvp(args[0], args);
@@ -44,6 +39,5 @@ int main() {
             perror("fork failed");
         }
     }
-
     return 0;
 }
